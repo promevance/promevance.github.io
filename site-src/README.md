@@ -11,6 +11,7 @@ site-src/
     ├── project-01-spotify.md   ← one file per project (front matter + Markdown body)
     ├── project-02-mall.md
     ├── project-03-covid.md
+    ├── project-04-ohare.md
     └── about.md
 ```
 
@@ -27,7 +28,7 @@ Commit the regenerated HTML together with your content changes. GitHub Pages ser
 ## Add a new project
 
 1. Create a folder `projects/<slug>/` with a `README.md`, an `images/` folder, and any data, notebooks or files.
-2. Copy `content/project-03-covid.md` to `content/project-04-<name>.md` and edit:
+2. Copy `content/project-03-covid.md` to `content/project-05-<name>.md` and edit:
    - **Front matter**: `slug`, `order`, `title`, `subtitle`, `category`, `year`, `role`, `tools`, `tags`, `cover`, `thumb`, `card_blurb`, `summary`, optional `kpis` (shown as a strip under the header) and `actions` (header buttons).
    - **Body**: Markdown with a few HTML components. Keep the headings `## At a glance {#at-a-glance}` and `## Under the hood {#under-the-hood}` so the "Summary" and "Technical details" links on the project cards work.
 3. Run `python site-src/gen.py`. The home page, the Data Analytics hub (including the tag filters), the footer and the previous/next links all update automatically.

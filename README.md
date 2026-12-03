@@ -21,6 +21,7 @@ Every project opens with a plain-language **"At a glance"** summary, followed by
 | | Project | What it shows | Tools |
 |---|---|---|---|
 | <img src="projects/spotify-widening-the-spotlight/images/dashboard-2-trends.png" width="180"> | **[Widening the Spotlight](projects/spotify-widening-the-spotlight/)**<br>A Tableau story and 10-year growth strategy for Spotify | 8% of artists earn 58% of hits, while Latin and K-pop grew from 0.6% to 14% of new hits. Dashboard, 26-page strategy deck, data, prep flow and a pandas check of the numbers | Tableau, Tableau Prep, Strategy |
+| <img src="projects/ohare-flight-cap-review/images/page-3-cap-test.png" width="180"> | **[Flight Cap Review](projects/ohare-flight-cap-review/)**<br>A Power BI review of the FAA's flight cap at Chicago O'Hare | Traffic stayed under the 2,708 cap in all 20 months while congestion rose at O'Hare and barely at Midway. Eight-page report, Power BI file and a recommendation worth up to $121.5M a summer | Power BI, DAX, Power Query |
 | <img src="projects/mall-customer-segmentation/images/clusters_with_centroids.png" width="180"> | **[Mall Customer Segmentation](projects/mall-customer-segmentation/)**<br>K-Means clustering of 200 shoppers | Five customer segments and a marketing recommendation for each | Python, pandas, scikit-learn, seaborn |
 | <img src="projects/uk-covid19-daily-cases/images/uk-covid-daily-cases.png" width="180"> | **[UK COVID-19 Daily Cases](projects/uk-covid19-daily-cases/)**<br>An interactive Python plot | A first end-to-end Python visualisation with hover tooltips | Python, pandas, Matplotlib |
 
@@ -31,6 +32,7 @@ Every project opens with a plain-language **"At a glance"** summary, followed by
 ├── index.html, about/, projects/index.html   ← portfolio pages
 ├── projects/
 │   ├── spotify-widening-the-spotlight/       ← README, docs/, data/, tableau/, deck/, images/
+│   ├── ohare-flight-cap-review/              ← README, docs/, powerbi/, report/, images/
 │   ├── mall-customer-segmentation/           ← README, notebook, clustered CSV, images/
 │   └── uk-covid19-daily-cases/               ← README (report), images/
 ├── assets/
@@ -58,6 +60,7 @@ The visual identity follows the Evan Promise brand kit: deep navy `#0F2847`, blu
 ## Notes on data and trademarks
 
 - The Spotify project uses a track dataset supplied for a university course. Spotify is a trademark of Spotify AB; the project is an independent academic case study and is not affiliated with or endorsed by Spotify.
+- The O'Hare project uses public data from BTS, NOAA, the US DOT and the FAA. The FAA seal and O'Hare logo in the report are used for identification only; the project is an independent academic case study and is not affiliated with or endorsed by the FAA or the Chicago Department of Aviation.
 - Earlier versions of the Mall Customer Segmentation and UK COVID-19 projects live in my [`dclc-python`](https://github.com/promevance/dclc-python) learning repository; this portfolio holds the polished versions.
 
 ## Contact

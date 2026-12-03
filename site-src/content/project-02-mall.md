@@ -1,6 +1,6 @@
 ---
 slug: mall-customer-segmentation
-order: 2
+order: 3
 title: "Mall Customer Segmentation"
 subtitle: "K-Means clustering of 200 shoppers into five marketing segments, with a recommendation for each."
 category: "Machine learning · Customer analytics"

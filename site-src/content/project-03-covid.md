@@ -1,6 +1,6 @@
 ---
 slug: uk-covid19-daily-cases
-order: 3
+order: 4
 title: "UK COVID-19 Daily Cases"
 subtitle: "An interactive Python line chart of UK daily COVID-19 cases, built with pandas, Matplotlib and mplcursors."
 category: "Data visualization · Python"

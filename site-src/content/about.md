@@ -21,12 +21,12 @@ On the GTM engineering side, I build automated outbound and lifecycle workflows 
 ## How to read this portfolio
 
 - **Short on time?** Open any project and read the "At a glance" box at the top. It gives the question, the finding and the recommendation in about a minute.
-- **Want the detail?** The "Under the hood" section covers data, method, definitions, code and limitations, and links to the notebooks, data and Tableau files.
+- **Want the detail?** The "Under the hood" section covers data, method, definitions, code and limitations, and links to the notebooks, data, Tableau and Power BI files.
 - **Want to check my work?** Everything is on <a href="https://github.com/promevance/promevance.github.io" target="_blank" rel="noopener">GitHub</a>, including a script that re-derives the Spotify headline numbers independently of Tableau.
 
 ## Beyond work
 
-I'm Head of Branding and Operations at Global MentorBridge, and I'm studying for an International MBA at IE Business School. Outside work I'm a STEM enthusiast, a board-games lover and a firm believer in first-principles thinking.
+I'm Head of Branding and Operations at Global MentorBridge, and I'm studying for an MSc in Business Analytics and Data Science at IE Business School. Outside work I'm a STEM enthusiast, a board-games lover and a firm believer in first-principles thinking.
 
 ## Say hello
 

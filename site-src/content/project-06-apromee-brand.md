@@ -89,7 +89,7 @@ Five creative directions were explored before the preferred route was selected a
 
 The result was designed to work across different applications, from packaging and signage to digital communication and promotional materials.
 
-<figure class="zoomable"><img src="/projects/apromee-brand-and-business/images/logo-versions.jpg" alt="The apromée logo in primary, reversed, tagline, horizontal, stacked and one-colour versions" loading="lazy"><figcaption>One logo, every situation.</figcaption></figure>
+<figure class="zoomable"><img src="/projects/apromee-brand-and-business/images/logo-versions.jpg" alt="The apromée logo in primary, reversed, tagline, horizontal, stacked and one-colour versions" loading="lazy"><figcaption>Primary and secondary logo arrangements from the identity system.</figcaption></figure>
 
 **Identity palette**
 

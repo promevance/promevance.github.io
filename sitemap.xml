@@ -2,10 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://promevance.github.io/</loc></url>
   <url><loc>https://promevance.github.io/projects/</loc></url>
+  <url><loc>https://promevance.github.io/data-science/</loc></url>
+  <url><loc>https://promevance.github.io/products-growth/</loc></url>
+  <url><loc>https://promevance.github.io/brand-and-business/</loc></url>
   <url><loc>https://promevance.github.io/about/</loc></url>
   <url><loc>https://promevance.github.io/projects/spotify-widening-the-spotlight/</loc></url>
   <url><loc>https://promevance.github.io/projects/ohare-flight-cap-review/</loc></url>
   <url><loc>https://promevance.github.io/projects/mall-customer-segmentation/</loc></url>
   <url><loc>https://promevance.github.io/projects/uk-covid19-daily-cases/</loc></url>
   <url><loc>https://promevance.github.io/projects/apromee-restaurant-data-model/</loc></url>
+  <url><loc>https://promevance.github.io/projects/apromee-brand-and-business/</loc></url>
 </urlset>

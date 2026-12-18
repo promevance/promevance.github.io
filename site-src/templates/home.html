@@ -8,18 +8,32 @@
       <div>
         <div class="eyebrow">{{ site.tagline }}</div>
         <h1>Growth decisions, backed by <em>data</em>.</h1>
-        <p class="lead">I'm Evan, a brand and growth specialist and GTM engineer who has spent 8+ years growing startups and ventures across Africa and Europe. I'm now building out the data side of that work, across BI, data analysis and data science. This is where the technical projects live: each one takes a business question from raw data to a clear recommendation.</p>
+        <p class="lead">I'm Evan, a brand and growth specialist and GTM engineer who has spent 8+ years growing startups and ventures across Africa and Europe. I'm now building out the data side of that work, across BI, data analysis and data science. This site brings the work together in three areas: data science, products and growth, and brand and business.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="/projects/">Explore the projects
+          <a class="btn btn-primary" href="/data-science/">Explore the data projects
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-ghost" href="{{ f.url }}">Read the Spotify case study</a>
         </div>
       </div>
       <div class="hero-stats" aria-label="At a glance">
         <div class="stat"><b>8+</b><span>years growing brands and businesses</span></div>
-        <div class="stat"><b>4</b><span>end-to-end case studies, each with data, code and documentation</span></div>
+        <div class="stat"><b>6</b><span>end-to-end case studies across data science and brand and business</span></div>
         <div class="stat"><b>8,577</b><span>Spotify tracks analysed to build a 10-year strategy</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Areas of work</div>
+      <h2>Three places to start</h2>
+    </div>
+    <div class="paths">
+      <div class="path"><h3><a href="/data-science/">Data science</a></h3><p>Dashboards, analysis, SQL and data modelling, from raw data to a recommendation.</p></div>
+      <div class="path"><h3><a href="/products-growth/">Products and growth</a></h3><p>Product marketing and growth on real startup products.</p></div>
+      <div class="path"><h3><a href="/brand-and-business/">Brand and business</a></h3><p>Brand strategy, identity and business planning, built as concept projects.</p></div>
     </div>
   </div>
 </section>
@@ -53,14 +67,14 @@
 <section class="section soft">
   <div class="container">
     <div class="section-head">
-      <div class="eyebrow">Data Analytics</div>
-      <h2>All projects</h2>
+      <div class="eyebrow">Data science</div>
+      <h2>Data science projects</h2>
       <p>Each project opens with a two-minute summary for non-technical readers, followed by a technical deep dive and every file behind it.</p>
     </div>
     <div class="grid">
       {% for p in projects %}{{ card(p) }}{% endfor %}
     </div>
-    <p style="margin-top:28px"><a class="btn btn-primary" href="/projects/">Browse and filter all projects</a></p>
+    <p style="margin-top:28px"><a class="btn btn-primary" href="/data-science/">Browse and filter the data projects</a></p>
   </div>
 </section>
 

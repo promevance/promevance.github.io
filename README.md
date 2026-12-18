@@ -24,13 +24,14 @@ Every project opens with a plain-language **"At a glance"** summary, followed by
 | <img src="projects/ohare-flight-cap-review/images/page-3-cap-test.png" width="180"> | **[Flight Cap Review](projects/ohare-flight-cap-review/)**<br>A Power BI review of the FAA's flight cap at Chicago O'Hare | Traffic stayed under the 2,708 cap in all 20 months while congestion rose at O'Hare and barely at Midway. Eight-page report, Power BI file and a recommendation worth up to $121.5M a summer | Power BI, DAX, Power Query |
 | <img src="projects/mall-customer-segmentation/images/clusters_with_centroids.png" width="180"> | **[Mall Customer Segmentation](projects/mall-customer-segmentation/)**<br>K-Means clustering of 200 shoppers | Five customer segments and a marketing recommendation for each | Python, pandas, scikit-learn, seaborn |
 | <img src="projects/uk-covid19-daily-cases/images/uk-covid-daily-cases.png" width="180"> | **[UK COVID-19 Daily Cases](projects/uk-covid19-daily-cases/)**<br>An interactive Python plot | A first end-to-end Python visualisation with hover tooltips | Python, pandas, Matplotlib |
-| <img src="projects/apromee-restaurant-data-model/images/apromee_erd.png" width="180"> | **[apromée: a Restaurant Chain Data Model](projects/apromee-restaurant-data-model/)**<br>A normalised MySQL database for a three-country fast-food chain | 19 tables, sample data and the SQL that answers seven business questions. A group project in which I designed the data model | MySQL, MySQL Workbench, SQL |
+| <img src="projects/apromee-restaurant-data-model/images/apromee_erd.png" width="180"> | **[apromée: a Restaurant Chain Data Model](projects/apromee-restaurant-data-model/)**<br>A normalised MySQL database for a three-country fast-food chain | 19 tables, sample data and the SQL that answers seven business questions. Built end to end on my own | MySQL, MySQL Workbench, SQL |
 
 ## Repository map
 
 ```
 .
 ├── index.html, about/, projects/index.html   ← portfolio pages
+├── data-science/, products-growth/, brand-and-business/   ← section pages
 ├── projects/
 │   ├── spotify-widening-the-spotlight/       ← README, docs/, data/, tableau/, deck/, images/
 │   ├── ohare-flight-cap-review/              ← README, docs/, powerbi/, report/, images/

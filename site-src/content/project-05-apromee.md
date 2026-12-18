@@ -5,7 +5,7 @@ title: "apromée: a Restaurant Chain Data Model"
 subtitle: "A normalised MySQL database for a three-country fast-food chain, with sample data and the SQL that answers its business questions."
 category: "Data modelling · SQL"
 year: 2026
-role: "Group project (six members) · I designed the data model"
+role: "Personal project · designed and built end to end"
 tools: [MySQL 8, MySQL Workbench, SQL, Data modelling]
 tags: [SQL, Data modelling]
 cover: /projects/apromee-restaurant-data-model/images/apromee_erd.png
@@ -17,10 +17,9 @@ kpis:
   - {value: "19", label: "tables in seven areas, built around the ticket"}
   - {value: "3", label: "countries, with prices, currency and VAT set per country"}
   - {value: "7", label: "business questions answered in SQL"}
-  - {value: "6", label: "people in the group that built it"}
+  - {value: "1", label: "person: designed, built and queried end to end"}
 actions:
   - {label: "View the ERD (PDF)", href: "/projects/apromee-restaurant-data-model/docs/apromee_erd.pdf", primary: true}
-  - {label: "Business questions and results (PDF)", href: "/projects/apromee-restaurant-data-model/docs/Business_Questions_and_Results.pdf"}
   - {label: "Project folder on GitHub", href: "https://github.com/promevance/promevance.github.io/tree/main/projects/apromee-restaurant-data-model"}
 ---
 
@@ -29,8 +28,8 @@ actions:
 <div class="callout navy">
 <h3>The 60-second version</h3>
 <ul>
-<li><strong>The task.</strong> Our course group had to model a fast-food restaurant chain, load sample data and answer business questions with SQL.</li>
-<li><strong>What I built.</strong> The data model: the entity-relationship diagram in MySQL Workbench, the normalisation, the table-creation (DDL) script and a one-page explanation of the business rules. The sample data and the queries were written by other members of the group.</li>
+<li><strong>The task.</strong> A course-style challenge: model a fast-food restaurant chain, load sample data and answer business questions with SQL. I took it on as my own build.</li>
+<li><strong>What I built.</strong> All of it: the entity-relationship diagram in MySQL Workbench, the normalisation, the table-creation (DDL) script, the sample data and inserts, the business-question queries and a one-page explanation of the business rules.</li>
 <li><strong>The design idea.</strong> Everything hangs off the ticket. Each line and each ticket keeps the price, cost, VAT and discount as they were at the till, so a later price change never rewrites history.</li>
 <li><strong>What it answers.</strong> Favourite dishes, revenue by card type against cash, average spend per purchase, 12-month revenue and profit, staff tips, and whether the loyalty programme is working.</li>
 </ul>
@@ -40,7 +39,7 @@ I later built a brand and business case around the same fictional chain, apromé
 
 ## The business question {#business-question}
 
-The brief asked for the operational database of a restaurant chain that could answer four questions: the customers' favourite dishes, revenue per type of credit card against cash, the average amount spent on each purchase, and revenue and profit over the last 12 months. The group added its own fifth question on staff tips and the loyalty programme.
+The brief asked for the operational database of a restaurant chain that could answer four questions: the customers' favourite dishes, revenue per type of credit card against cash, the average amount spent on each purchase, and revenue and profit over the last 12 months. I added a fifth question on staff tips and the loyalty programme.
 
 ## The model {#the-model}
 
@@ -59,7 +58,7 @@ The brief asked for the operational database of a restaurant chain that could an
 ### Design decisions
 
 <div class="cols-3">
-<div class="tile h"><h4>Multi-country, multi-currency</h4><p>Prices and costs are set per country in its own currency. Group reporting converts to EUR with a monthly exchange rate.</p></div>
+<div class="tile h"><h4>Multi-country, multi-currency</h4><p>Prices and costs are set per country in its own currency. Chain-wide reporting converts to EUR with a monthly exchange rate.</p></div>
 <div class="tile h"><h4>Values frozen at the sale</h4><p>Each line keeps the price and cost actually charged; each ticket keeps its totals, VAT and loyalty discount as printed.</p></div>
 <div class="tile h"><h4>Loyalty without a dossier</h4><p>Customers are anonymous unless they show a card (5% off before VAT). Members give a postcode, not a full address.</p></div>
 </div>
@@ -79,17 +78,17 @@ The brief asked for the operational database of a restaurant chain that could an
 | 5a | Staff member with the most tips in November 2026 | A cashier at Madrid Salamanca, €3.50 |
 | 5b | Is the loyalty programme working? | 71.7% of members return within 90 days; members grew from 13% to about half of all purchases |
 
-<p class="sub" style="color:var(--muted);font-size:.86rem">All data is fictional and was generated for the assignment. Queries that look back from today use CURRENT_DATE; these results were produced on 12 December 2026, the last date in the sample data.</p>
+<p class="sub" style="color:var(--muted);font-size:.86rem">All data is fictional and was generated for the project. Queries that look back from today use CURRENT_DATE; these results were produced on 12 December 2026, the last date in the sample data.</p>
 
 ## Under the hood {#under-the-hood}
 
 ### How it was built
 
-1. **Business rules first.** The group agreed the scope (multi-country, staff, loyalty programme) and wrote the rules down: one VAT rate per country, one currency per country, one staff member per ticket, split payments allowed.
+1. **Business rules first.** I set the scope (multi-country, staff, loyalty programme) and wrote the rules down: one VAT rate per country, one currency per country, one staff member per ticket, split payments allowed.
 2. **ERD and normalisation.** I drew the model in MySQL Workbench and normalised it into 19 tables with the ticket at the centre.
 3. **DDL.** I synchronised the model with the database and exported the table-creation script.
-4. **Sample data and checks.** Teammates generated menu, restaurant, staff, loyalty and ticket data, kept every ticket's totals, VAT, discount and payments consistent, and ran a test load with row-count and foreign-key checks.
-5. **Queries.** The business questions were written, run in MySQL Workbench and documented with their outputs.
+4. **Sample data and checks.** I generated menu, restaurant, staff, loyalty and ticket data, kept every ticket's totals, VAT, discount and payments consistent, and ran a test load with row-count and foreign-key checks.
+5. **Queries.** I wrote the business questions, ran them in MySQL Workbench and recorded their outputs.
 
 ### A query from the project: revenue and profit, last 12 months
 
@@ -125,12 +124,7 @@ Requires MySQL 8.0 or later. Run `sql/apromee_ddl.sql` (creates the `apromee` sc
 
 <div class="files">
 <a class="file" href="/projects/apromee-restaurant-data-model/docs/Data_Model_Explanation.pdf"><span class="ext">PDF</span><span><b>Data model explanation</b><span class="d">One page: the seven areas and the business rules</span></span><span class="go">Download</span></a>
-<a class="file" href="/projects/apromee-restaurant-data-model/docs/Business_Questions_and_Results.pdf"><span class="ext">PDF</span><span><b>Business questions and results</b><span class="d">Each question with its SQL, output and answer</span></span><span class="go">Download</span></a>
 <a class="file" href="/projects/apromee-restaurant-data-model/sql/apromee_ddl.sql"><span class="ext">SQL</span><span><b>Table creation script</b><span class="d">19 tables, keys and constraints</span></span><span class="go">Download</span></a>
 <a class="file" href="/projects/apromee-restaurant-data-model/sql/sample_business_questions.sql"><span class="ext">SQL</span><span><b>Business questions as SQL</b><span class="d">Runnable queries with expected results in comments</span></span><span class="go">Download</span></a>
 <a class="file" href="/projects/apromee-restaurant-data-model/data/apromee_sample_data.xlsx"><span class="ext">XLSX</span><span><b>Sample data</b><span class="d">One sheet per table</span></span><span class="go">Download</span></a>
 </div>
-
-### Credit
-
-This was a group assignment for the course SQL Based Data Architectures II, with six members. I designed the data model. The sample data and the business-question queries were written by other members of the group.

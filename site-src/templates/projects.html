@@ -3,10 +3,10 @@
 {% block main %}
 <section class="page-head">
   <div class="container">
-    <div class="crumbs"><a href="/">Home</a><span>/</span>Data Analytics</div>
-    <div class="eyebrow">Data Analytics</div>
+    <div class="crumbs"><a href="/">Home</a><span>/</span>{{ sec.label }}</div>
+    <div class="eyebrow">{{ sec.label }}</div>
     <h1>Projects</h1>
-    <p>Business questions answered with data. Each case study has a plain-language summary, a technical deep dive, and the files behind it.</p>
+    <p>{{ sec.intro }}</p>
   </div>
 </section>
 <section class="section">

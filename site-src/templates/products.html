@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="/">Home</a><span>/</span>{{ sec.label }}</div>
+    <div class="eyebrow">{{ sec.label }}</div>
+    <h1>{{ sec.title }}</h1>
+    <p>{{ sec.intro }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid">
+      {% for e in engagements %}
+      <article class="card">
+        <div class="card-body">
+          <div class="card-kicker">{{ e.kind }}</div>
+          <h3><a href="{{ e.href }}" target="_blank" rel="noopener">{{ e.name }}</a></h3>
+          <p><strong>{{ e.role }}.</strong> {{ e.blurb }}</p>
+          <div class="card-links"><a href="{{ e.href }}" target="_blank" rel="noopener">Read the write-up on GitHub</a></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">More</div>
+      <h2>Full write-ups and wider case studies</h2>
+      <p>Each engagement has its own folder in the product portfolio repository, covering the product and its market, my role, how growth was driven, the systems used and the results. More case studies, from 75+ businesses, are on my main site.</p>
+    </div>
+    <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="https://github.com/promevance/product-portfolio" target="_blank" rel="noopener">Product portfolio on GitHub</a>
+    <a class="btn btn-ghost" href="{{ site.website }}/portfolio/" target="_blank" rel="noopener">Case studies on {{ site.website_label }}</a></p>
+  </div>
+</section>
+{% endblock %}

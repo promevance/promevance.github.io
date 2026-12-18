@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block main %}
+<section class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="/">Home</a><span>/</span>{{ sec.label }}</div>
+    <div class="eyebrow">{{ sec.label }}</div>
+    <h1>{{ sec.title }}</h1>
+    <p>{{ sec.intro }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid">
+      {% for p in projects %}{{ card(p) }}{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Code and files</div>
+      <h2>Everything is in the open</h2>
+      <p>Each project has its documents, logo files and design system in the brand and business lab repository, with a README to explain them. Full projects that mix disciplines, such as a data model plus a brand, sit together in the projects repository.</p>
+    </div>
+    <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="https://github.com/promevance/brand-and-business-lab" target="_blank" rel="noopener">Brand and business lab on GitHub</a>
+    <a class="btn btn-ghost" href="https://github.com/promevance/projects" target="_blank" rel="noopener">Projects repository</a></p>
+  </div>
+</section>
+{% endblock %}

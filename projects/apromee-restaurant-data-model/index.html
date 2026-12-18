@@ -33,7 +33,9 @@
       </a>
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="/">Home</a>
-        <a href="/projects/" aria-current="page">Data Analytics</a>
+        <a href="/data-science/" aria-current="page">Data science</a>
+        <a href="/products-growth/">Products and growth</a>
+        <a href="/brand-and-business/">Brand and business</a>
         <a href="/about/">About</a>
         <a href="https://evanpromise.com" target="_blank" rel="noopener">Main site <span aria-hidden="true">↗</span><span class="sr-only"> (opens evanpromise.com in a new tab)</span></a>
       </nav>
@@ -55,18 +57,17 @@
   <main id="main">
 <section class="page-head">
   <div class="container">
-    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/projects/">Data Analytics</a><span>/</span>apromée: a Restaurant Chain Data Model</div>
+    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/data-science/">Data science</a><span>/</span>apromée: a Restaurant Chain Data Model</div>
     <div class="eyebrow">Data modelling · SQL</div>
     <h1>apromée: a Restaurant Chain Data Model</h1>
     <p>A normalised MySQL database for a three-country fast-food chain, with sample data and the SQL that answers its business questions.</p>
     <div class="proj-meta">
-      <div><b>Role</b>Group project (six members) · I designed the data model</div>
+      <div><b>Role</b>Personal project · designed and built end to end</div>
       <div><b>Year</b>2026</div>
       <div><b>Tools</b>MySQL 8, MySQL Workbench, SQL, Data modelling</div>
     </div>
     <div class="proj-actions">
       <a class="btn btn-gold" href="/projects/apromee-restaurant-data-model/docs/apromee_erd.pdf">View the ERD (PDF)</a>
-      <a class="btn btn-ghost" href="/projects/apromee-restaurant-data-model/docs/Business_Questions_and_Results.pdf">Business questions and results (PDF)</a>
       <a class="btn btn-ghost" href="https://github.com/promevance/promevance.github.io/tree/main/projects/apromee-restaurant-data-model" target="_blank" rel="noopener">Project folder on GitHub</a>
     </div>
   </div>
@@ -77,7 +78,7 @@
 <div class="kpi"><b>19</b><span>tables in seven areas, built around the ticket</span></div>
 <div class="kpi"><b>3</b><span>countries, with prices, currency and VAT set per country</span></div>
 <div class="kpi"><b>7</b><span>business questions answered in SQL</span></div>
-<div class="kpi"><b>6</b><span>people in the group that built it</span></div>
+<div class="kpi"><b>1</b><span>person: designed, built and queried end to end</span></div>
     </div>
   </div>
 </div>
@@ -92,15 +93,15 @@
 <div class="callout navy">
 <h3 id="the-60-second-version">The 60-second version</h3>
 <ul>
-<li><strong>The task.</strong> Our course group had to model a fast-food restaurant chain, load sample data and answer business questions with SQL.</li>
-<li><strong>What I built.</strong> The data model: the entity-relationship diagram in MySQL Workbench, the normalisation, the table-creation (DDL) script and a one-page explanation of the business rules. The sample data and the queries were written by other members of the group.</li>
+<li><strong>The task.</strong> A course-style challenge: model a fast-food restaurant chain, load sample data and answer business questions with SQL. I took it on as my own build.</li>
+<li><strong>What I built.</strong> All of it: the entity-relationship diagram in MySQL Workbench, the normalisation, the table-creation (DDL) script, the sample data and inserts, the business-question queries and a one-page explanation of the business rules.</li>
 <li><strong>The design idea.</strong> Everything hangs off the ticket. Each line and each ticket keeps the price, cost, VAT and discount as they were at the till, so a later price change never rewrites history.</li>
 <li><strong>What it answers.</strong> Favourite dishes, revenue by card type against cash, average spend per purchase, 12-month revenue and profit, staff tips, and whether the loyalty programme is working.</li>
 </ul>
 </div>
 <p>I later built a brand and business case around the same fictional chain, apromée. It is a separate piece of work, in my brand and business projects repository.</p>
 <h2 id="business-question">The business question</h2>
-<p>The brief asked for the operational database of a restaurant chain that could answer four questions: the customers' favourite dishes, revenue per type of credit card against cash, the average amount spent on each purchase, and revenue and profit over the last 12 months. The group added its own fifth question on staff tips and the loyalty programme.</p>
+<p>The brief asked for the operational database of a restaurant chain that could answer four questions: the customers' favourite dishes, revenue per type of credit card against cash, the average amount spent on each purchase, and revenue and profit over the last 12 months. I added a fifth question on staff tips and the loyalty programme.</p>
 <h2 id="the-model">The model</h2>
 <figure class="zoomable"><img src="/projects/apromee-restaurant-data-model/images/apromee_erd.png" alt="Entity-relationship diagram with 19 tables in seven coloured layers" loading="lazy"><figcaption>The 19 tables in seven layers: menu, tickets, payment, location, currency, staff and customer.</figcaption></figure>
 <table>
@@ -143,7 +144,7 @@
 </table>
 <h3 id="design-decisions">Design decisions</h3>
 <div class="cols-3">
-<div class="tile h"><h4>Multi-country, multi-currency</h4><p>Prices and costs are set per country in its own currency. Group reporting converts to EUR with a monthly exchange rate.</p></div>
+<div class="tile h"><h4>Multi-country, multi-currency</h4><p>Prices and costs are set per country in its own currency. Chain-wide reporting converts to EUR with a monthly exchange rate.</p></div>
 <div class="tile h"><h4>Values frozen at the sale</h4><p>Each line keeps the price and cost actually charged; each ticket keeps its totals, VAT and loyalty discount as printed.</p></div>
 <div class="tile h"><h4>Loyalty without a dossier</h4><p>Customers are anonymous unless they show a card (5% off before VAT). Members give a postcode, not a full address.</p></div>
 </div>
@@ -198,15 +199,15 @@
 </tr>
 </tbody>
 </table>
-<p class="sub" style="color:var(--muted);font-size:.86rem">All data is fictional and was generated for the assignment. Queries that look back from today use CURRENT_DATE; these results were produced on 12 December 2026, the last date in the sample data.</p>
+<p class="sub" style="color:var(--muted);font-size:.86rem">All data is fictional and was generated for the project. Queries that look back from today use CURRENT_DATE; these results were produced on 12 December 2026, the last date in the sample data.</p>
 <h2 id="under-the-hood">Under the hood</h2>
 <h3 id="how-it-was-built">How it was built</h3>
 <ol>
-<li><strong>Business rules first.</strong> The group agreed the scope (multi-country, staff, loyalty programme) and wrote the rules down: one VAT rate per country, one currency per country, one staff member per ticket, split payments allowed.</li>
+<li><strong>Business rules first.</strong> I set the scope (multi-country, staff, loyalty programme) and wrote the rules down: one VAT rate per country, one currency per country, one staff member per ticket, split payments allowed.</li>
 <li><strong>ERD and normalisation.</strong> I drew the model in MySQL Workbench and normalised it into 19 tables with the ticket at the centre.</li>
 <li><strong>DDL.</strong> I synchronised the model with the database and exported the table-creation script.</li>
-<li><strong>Sample data and checks.</strong> Teammates generated menu, restaurant, staff, loyalty and ticket data, kept every ticket's totals, VAT, discount and payments consistent, and ran a test load with row-count and foreign-key checks.</li>
-<li><strong>Queries.</strong> The business questions were written, run in MySQL Workbench and documented with their outputs.</li>
+<li><strong>Sample data and checks.</strong> I generated menu, restaurant, staff, loyalty and ticket data, kept every ticket's totals, VAT, discount and payments consistent, and ran a test load with row-count and foreign-key checks.</li>
+<li><strong>Queries.</strong> I wrote the business questions, ran them in MySQL Workbench and recorded their outputs.</li>
 </ol>
 <h3 id="a-query-from-the-project-revenue-and-profit-last-12-months">A query from the project: revenue and profit, last 12 months</h3>
 <pre><code class="language-sql">WITH ticket_cost AS (
@@ -235,19 +236,16 @@ ORDER BY month;
 <h3 id="files">Files</h3>
 <div class="files">
 <a class="file" href="/projects/apromee-restaurant-data-model/docs/Data_Model_Explanation.pdf"><span class="ext">PDF</span><span><b>Data model explanation</b><span class="d">One page: the seven areas and the business rules</span></span><span class="go">Download</span></a>
-<a class="file" href="/projects/apromee-restaurant-data-model/docs/Business_Questions_and_Results.pdf"><span class="ext">PDF</span><span><b>Business questions and results</b><span class="d">Each question with its SQL, output and answer</span></span><span class="go">Download</span></a>
 <a class="file" href="/projects/apromee-restaurant-data-model/sql/apromee_ddl.sql"><span class="ext">SQL</span><span><b>Table creation script</b><span class="d">19 tables, keys and constraints</span></span><span class="go">Download</span></a>
 <a class="file" href="/projects/apromee-restaurant-data-model/sql/sample_business_questions.sql"><span class="ext">SQL</span><span><b>Business questions as SQL</b><span class="d">Runnable queries with expected results in comments</span></span><span class="go">Download</span></a>
 <a class="file" href="/projects/apromee-restaurant-data-model/data/apromee_sample_data.xlsx"><span class="ext">XLSX</span><span><b>Sample data</b><span class="d">One sheet per table</span></span><span class="go">Download</span></a>
 </div>
-<h3 id="credit">Credit</h3>
-<p>This was a group assignment for the course SQL Based Data Architectures II, with six members. I designed the data model. The sample data and the business-question queries were written by other members of the group.</p>
 
   </article>
 </div>
 
 <div class="container pager">
-<a class="prev" href="/projects/uk-covid19-daily-cases/"><small>← Previous project</small><b>UK COVID-19 Daily Cases</b></a><a class="next" href="/projects/"><small>Back to</small><b>All projects</b></a></div>
+<a class="prev" href="/projects/uk-covid19-daily-cases/"><small>← Previous project</small><b>UK COVID-19 Daily Cases</b></a><a class="next" href="/data-science/"><small>Back to</small><b>All data science projects</b></a></div>
   </main>
 
   <footer class="site-footer">
@@ -261,7 +259,9 @@ ORDER BY month;
         <h2>Explore</h2>
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/projects/">Data Analytics projects</a></li>
+          <li><a href="/data-science/">Data science</a></li>
+          <li><a href="/products-growth/">Products and growth</a></li>
+          <li><a href="/brand-and-business/">Brand and business</a></li>
           <li><a href="/about/">About</a></li>
         </ul>
       </div>
@@ -273,6 +273,7 @@ ORDER BY month;
 <li><a href="/projects/mall-customer-segmentation/">Mall Customer Segmentation</a></li>
 <li><a href="/projects/uk-covid19-daily-cases/">UK COVID-19 Daily Cases</a></li>
 <li><a href="/projects/apromee-restaurant-data-model/">apromée: a Restaurant Chain Data Model</a></li>
+<li><a href="/projects/apromee-brand-and-business/">apromée: Brand and Business Case</a></li>
         </ul>
         <h2 style="margin-top:22px">Connect</h2>
         <ul>

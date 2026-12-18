@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.full_name }} · Data Analytics Portfolio{% endif %}</title>
+  <title>{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.full_name }} · Portfolio{% endif %}</title>
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ site.url }}{{ path }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.full_name }}">
-  <meta property="og:title" content="{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.full_name }} · Data Analytics Portfolio{% endif %}">
+  <meta property="og:title" content="{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.full_name }} · Portfolio{% endif %}">
   <meta property="og:description" content="{{ description }}">
   <meta property="og:url" content="{{ site.url }}{{ path }}">
   <meta property="og:image" content="{{ site.url }}{{ og_image or '/assets/brand/og-card.png' }}">
@@ -33,7 +33,9 @@
       </a>
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="/"{% if nav == 'home' %} aria-current="page"{% endif %}>Home</a>
-        <a href="/projects/"{% if nav == 'projects' %} aria-current="page"{% endif %}>Data Analytics</a>
+        <a href="/data-science/"{% if nav == 'data-science' %} aria-current="page"{% endif %}>Data science</a>
+        <a href="/products-growth/"{% if nav == 'products-growth' %} aria-current="page"{% endif %}>Products and growth</a>
+        <a href="/brand-and-business/"{% if nav == 'brand-business' %} aria-current="page"{% endif %}>Brand and business</a>
         <a href="/about/"{% if nav == 'about' %} aria-current="page"{% endif %}>About</a>
         <a href="{{ site.website }}" target="_blank" rel="noopener">Main site <span aria-hidden="true">↗</span><span class="sr-only"> (opens {{ site.website_label }} in a new tab)</span></a>
       </nav>
@@ -67,14 +69,16 @@
         <h2>Explore</h2>
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/projects/">Data Analytics projects</a></li>
+          <li><a href="/data-science/">Data science</a></li>
+          <li><a href="/products-growth/">Products and growth</a></li>
+          <li><a href="/brand-and-business/">Brand and business</a></li>
           <li><a href="/about/">About</a></li>
         </ul>
       </div>
       <div>
         <h2>Projects</h2>
         <ul>
-          {% for q in projects %}<li><a href="{{ q.url }}">{{ q.title }}</a></li>
+          {% for q in all_projects %}<li><a href="{{ q.url }}">{{ q.title }}</a></li>
           {% endfor %}
         </ul>
         <h2 style="margin-top:22px">Connect</h2>

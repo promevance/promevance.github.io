@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block main %}
+<section class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="/">Home</a><span>/</span>Portfolio</div>
+    <div class="eyebrow">Portfolio</div>
+    <h1>Three areas of work</h1>
+    <p>Pick the one you came for.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="paths">
+      {% for k, s in sections.items() %}
+      <div class="path{% if loop.index == 2 %} dark{% endif %}">
+        <h3><a href="{{ s.url }}">{{ s.label }}</a></h3>
+        <p>{{ s.intro }}</p>
+        <p style="margin-top:18px"><a class="btn btn-primary" href="{{ s.url }}">Open {{ s.label | lower }}</a></p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

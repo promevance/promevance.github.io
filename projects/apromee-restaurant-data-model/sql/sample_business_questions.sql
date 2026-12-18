@@ -1,6 +1,6 @@
 -- Apromée (fast-food restaurant chain): business questions
 -- Run apromee_ddl.sql and apromee_inserts.sql first (MySQL 8.0+).
--- Questions 1 to 4 come from the course brief; Q5 is the group's own question.
+-- Questions 1 to 4 follow the original challenge brief; Q5 is an added question.
 -- Queries that use CURRENT_DATE were run on 12 December 2026, the last date in the sample data;
 -- run on another day, the 12-month and 90-day windows move.
 

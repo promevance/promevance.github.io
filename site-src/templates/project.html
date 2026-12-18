@@ -2,7 +2,7 @@
 {% block main %}
 <section class="page-head">
   <div class="container">
-    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/projects/">Data Analytics</a><span>/</span>{{ p.title }}</div>
+    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="{{ sec.url }}">{{ sec.label }}</a><span>/</span>{{ p.title }}</div>
     <div class="eyebrow">{{ p.category }}</div>
     <h1>{{ p.title }}</h1>
     <p>{{ p.subtitle }}</p>
@@ -41,6 +41,6 @@
 
 <div class="container pager">
   {% if prev_p %}<a class="prev" href="{{ prev_p.url }}"><small>← Previous project</small><b>{{ prev_p.title }}</b></a>{% else %}<span></span>{% endif %}
-  {% if next_p %}<a class="next" href="{{ next_p.url }}"><small>Next project →</small><b>{{ next_p.title }}</b></a>{% else %}<a class="next" href="/projects/"><small>Back to</small><b>All projects</b></a>{% endif %}
+  {% if next_p %}<a class="next" href="{{ next_p.url }}"><small>Next project →</small><b>{{ next_p.title }}</b></a>{% else %}<a class="next" href="{{ sec.url }}"><small>Back to</small><b>All {{ sec.label | lower }} projects</b></a>{% endif %}
 </div>
 {% endblock %}

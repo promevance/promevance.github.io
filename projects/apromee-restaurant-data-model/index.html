@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>apromée: a Restaurant Chain Data Model · Evan Promise</title>
+  <meta name="description" content="A 19-table MySQL model for a multi-country fast-food chain, with sample data and SQL that answers seven business questions.">
+  <link rel="canonical" href="https://promevance.github.io/projects/apromee-restaurant-data-model/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Evan Promise Chukwubueze">
+  <meta property="og:title" content="apromée: a Restaurant Chain Data Model · Evan Promise">
+  <meta property="og:description" content="A 19-table MySQL model for a multi-country fast-food chain, with sample data and SQL that answers seven business questions.">
+  <meta property="og:url" content="https://promevance.github.io/projects/apromee-restaurant-data-model/">
+  <meta property="og:image" content="https://promevance.github.io/projects/apromee-restaurant-data-model/images/apromee_erd.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0F2847">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap">
+  <script>try{var t=localStorage.getItem("ep-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Evan Promise, home">
+        <img class="logo-light" src="/assets/brand/logo-primary.svg" alt="Evan Promise" width="70" height="44">
+        <img class="logo-dark" src="/assets/brand/logo-reversed.svg" alt="" width="70" height="44">
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/projects/" aria-current="page">Data Analytics</a>
+        <a href="/about/">About</a>
+        <a href="https://evanpromise.com" target="_blank" rel="noopener">Main site <span aria-hidden="true">↗</span><span class="sr-only"> (opens evanpromise.com in a new tab)</span></a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/promevance" aria-label="GitHub profile (opens in a new tab)" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/projects/">Data Analytics</a><span>/</span>apromée: a Restaurant Chain Data Model</div>
+    <div class="eyebrow">Data modelling · SQL</div>
+    <h1>apromée: a Restaurant Chain Data Model</h1>
+    <p>A normalised MySQL database for a three-country fast-food chain, with sample data and the SQL that answers its business questions.</p>
+    <div class="proj-meta">
+      <div><b>Role</b>Group project (six members) · I designed the data model</div>
+      <div><b>Year</b>2026</div>
+      <div><b>Tools</b>MySQL 8, MySQL Workbench, SQL, Data modelling</div>
+    </div>
+    <div class="proj-actions">
+      <a class="btn btn-gold" href="/projects/apromee-restaurant-data-model/docs/apromee_erd.pdf">View the ERD (PDF)</a>
+      <a class="btn btn-ghost" href="/projects/apromee-restaurant-data-model/docs/Business_Questions_and_Results.pdf">Business questions and results (PDF)</a>
+      <a class="btn btn-ghost" href="https://github.com/promevance/promevance.github.io/tree/main/projects/apromee-restaurant-data-model" target="_blank" rel="noopener">Project folder on GitHub</a>
+    </div>
+  </div>
+</section>
+<div class="kpi-strip">
+  <div class="container">
+    <div class="row">
+<div class="kpi"><b>19</b><span>tables in seven areas, built around the ticket</span></div>
+<div class="kpi"><b>3</b><span>countries, with prices, currency and VAT set per country</span></div>
+<div class="kpi"><b>7</b><span>business questions answered in SQL</span></div>
+<div class="kpi"><b>6</b><span>people in the group that built it</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="container layout">
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol data-toc></ol>
+  </aside>
+  <article class="prose">
+<h2 id="at-a-glance">At a glance</h2>
+<div class="callout navy">
+<h3 id="the-60-second-version">The 60-second version</h3>
+<ul>
+<li><strong>The task.</strong> Our course group had to model a fast-food restaurant chain, load sample data and answer business questions with SQL.</li>
+<li><strong>What I built.</strong> The data model: the entity-relationship diagram in MySQL Workbench, the normalisation, the table-creation (DDL) script and a one-page explanation of the business rules. The sample data and the queries were written by other members of the group.</li>
+<li><strong>The design idea.</strong> Everything hangs off the ticket. Each line and each ticket keeps the price, cost, VAT and discount as they were at the till, so a later price change never rewrites history.</li>
+<li><strong>What it answers.</strong> Favourite dishes, revenue by card type against cash, average spend per purchase, 12-month revenue and profit, staff tips, and whether the loyalty programme is working.</li>
+</ul>
+</div>
+<p>I later built a brand and business case around the same fictional chain, apromée. It is a separate piece of work, in my brand and business projects repository.</p>
+<h2 id="business-question">The business question</h2>
+<p>The brief asked for the operational database of a restaurant chain that could answer four questions: the customers' favourite dishes, revenue per type of credit card against cash, the average amount spent on each purchase, and revenue and profit over the last 12 months. The group added its own fifth question on staff tips and the loyalty programme.</p>
+<h2 id="the-model">The model</h2>
+<figure class="zoomable"><img src="/projects/apromee-restaurant-data-model/images/apromee_erd.png" alt="Entity-relationship diagram with 19 tables in seven coloured layers" loading="lazy"><figcaption>The 19 tables in seven layers: menu, tickets, payment, location, currency, staff and customer.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Tables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tickets</td>
+<td>ticket, ticket_item, order_type</td>
+</tr>
+<tr>
+<td>Menu</td>
+<td>category, dish, dish_price</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>payment, payment_type</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>restaurant, address, address_type, zipcode, country</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>currency, exchange_rate</td>
+</tr>
+<tr>
+<td>Staff</td>
+<td>staff, role</td>
+</tr>
+<tr>
+<td>Customer (loyalty)</td>
+<td>customer, gender</td>
+</tr>
+</tbody>
+</table>
+<h3 id="design-decisions">Design decisions</h3>
+<div class="cols-3">
+<div class="tile h"><h4>Multi-country, multi-currency</h4><p>Prices and costs are set per country in its own currency. Group reporting converts to EUR with a monthly exchange rate.</p></div>
+<div class="tile h"><h4>Values frozen at the sale</h4><p>Each line keeps the price and cost actually charged; each ticket keeps its totals, VAT and loyalty discount as printed.</p></div>
+<div class="tile h"><h4>Loyalty without a dossier</h4><p>Customers are anonymous unless they show a card (5% off before VAT). Members give a postcode, not a full address.</p></div>
+</div>
+<ul>
+<li><strong>Split payments and tips.</strong> A ticket can be paid in several parts. Tips sit on the payment and belong to the staff member who served the ticket. Only the last four card digits are stored.</li>
+<li><strong>Keys with business meaning.</strong> ISO codes for countries and currencies; zip codes keyed together with their country, because the same code repeats across countries.</li>
+</ul>
+<h2 id="findings">What the data says</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Answer from the sample data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1a</td>
+<td>Top 3 dishes for customers in general</td>
+<td>Classic Burger Menu, French Fries, Cola</td>
+</tr>
+<tr>
+<td>1b</td>
+<td>Top 3 dishes of one loyalty member</td>
+<td>Crispy Chicken Menu, Chicken Nuggets, Chocolate Sundae</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Revenue per card type vs cash</td>
+<td>Cards 76.8% (Visa 41.2%), cash 23.2%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Average amount spent per purchase</td>
+<td>€14.87</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Revenue and profit, last 12 months</td>
+<td>€7,697.94 revenue, €5,595.98 gross profit</td>
+</tr>
+<tr>
+<td>5a</td>
+<td>Staff member with the most tips in November 2026</td>
+<td>A cashier at Madrid Salamanca, €3.50</td>
+</tr>
+<tr>
+<td>5b</td>
+<td>Is the loyalty programme working?</td>
+<td>71.7% of members return within 90 days; members grew from 13% to about half of all purchases</td>
+</tr>
+</tbody>
+</table>
+<p class="sub" style="color:var(--muted);font-size:.86rem">All data is fictional and was generated for the assignment. Queries that look back from today use CURRENT_DATE; these results were produced on 12 December 2026, the last date in the sample data.</p>
+<h2 id="under-the-hood">Under the hood</h2>
+<h3 id="how-it-was-built">How it was built</h3>
+<ol>
+<li><strong>Business rules first.</strong> The group agreed the scope (multi-country, staff, loyalty programme) and wrote the rules down: one VAT rate per country, one currency per country, one staff member per ticket, split payments allowed.</li>
+<li><strong>ERD and normalisation.</strong> I drew the model in MySQL Workbench and normalised it into 19 tables with the ticket at the centre.</li>
+<li><strong>DDL.</strong> I synchronised the model with the database and exported the table-creation script.</li>
+<li><strong>Sample data and checks.</strong> Teammates generated menu, restaurant, staff, loyalty and ticket data, kept every ticket's totals, VAT, discount and payments consistent, and ran a test load with row-count and foreign-key checks.</li>
+<li><strong>Queries.</strong> The business questions were written, run in MySQL Workbench and documented with their outputs.</li>
+</ol>
+<h3 id="a-query-from-the-project-revenue-and-profit-last-12-months">A query from the project: revenue and profit, last 12 months</h3>
+<pre><code class="language-sql">WITH ticket_cost AS (
+  SELECT ticket_id, SUM(quantity * unit_cost) AS cost
+  FROM apromee.ticket_item
+  GROUP BY ticket_id
+)
+SELECT DATE_FORMAT(t.timeplaced, '%Y-%m') AS month,
+       ROUND(SUM((t.total_product - t.discount_amount) * er.rate_to_eur), 2) AS revenue_eur,
+       ROUND(SUM((t.total_product - t.discount_amount - tc.cost) * er.rate_to_eur), 2) AS profit_eur
+FROM apromee.ticket t
+JOIN ticket_cost tc ON tc.ticket_id = t.ticket_id
+JOIN apromee.restaurant r     ON r.restaurant_id = t.restaurant_id
+JOIN apromee.address a        ON a.address_id = r.address_id
+JOIN apromee.country co       ON co.country_id = a.country_id
+JOIN apromee.exchange_rate er ON er.currency_id = co.currency_id
+                            AND er.rate_month = DATE_FORMAT(t.timeplaced, '%Y-%m-01')
+WHERE t.timeplaced &gt;= DATE_FORMAT(CURRENT_DATE - INTERVAL 12 MONTH, '%Y-%m-01')
+  AND t.timeplaced &lt;  DATE_FORMAT(CURRENT_DATE, '%Y-%m-01')
+GROUP BY month
+ORDER BY month;
+</code></pre>
+<p>Revenue is converted to EUR with the exchange rate for the month of the sale, which is why the rate table is keyed by currency and month.</p>
+<h3 id="run-it-yourself">Run it yourself</h3>
+<p>Requires MySQL 8.0 or later. Run <code>sql/apromee_ddl.sql</code> (creates the <code>apromee</code> schema and its 19 tables), then <code>sql/apromee_inserts.sql</code> (the sample data), then any query in <code>sql/sample_business_questions.sql</code>. The Workbench model is in <code>model/apromee.mwb</code>.</p>
+<h3 id="files">Files</h3>
+<div class="files">
+<a class="file" href="/projects/apromee-restaurant-data-model/docs/Data_Model_Explanation.pdf"><span class="ext">PDF</span><span><b>Data model explanation</b><span class="d">One page: the seven areas and the business rules</span></span><span class="go">Download</span></a>
+<a class="file" href="/projects/apromee-restaurant-data-model/docs/Business_Questions_and_Results.pdf"><span class="ext">PDF</span><span><b>Business questions and results</b><span class="d">Each question with its SQL, output and answer</span></span><span class="go">Download</span></a>
+<a class="file" href="/projects/apromee-restaurant-data-model/sql/apromee_ddl.sql"><span class="ext">SQL</span><span><b>Table creation script</b><span class="d">19 tables, keys and constraints</span></span><span class="go">Download</span></a>
+<a class="file" href="/projects/apromee-restaurant-data-model/sql/sample_business_questions.sql"><span class="ext">SQL</span><span><b>Business questions as SQL</b><span class="d">Runnable queries with expected results in comments</span></span><span class="go">Download</span></a>
+<a class="file" href="/projects/apromee-restaurant-data-model/data/apromee_sample_data.xlsx"><span class="ext">XLSX</span><span><b>Sample data</b><span class="d">One sheet per table</span></span><span class="go">Download</span></a>
+</div>
+<h3 id="credit">Credit</h3>
+<p>This was a group assignment for the course SQL Based Data Architectures II, with six members. I designed the data model. The sample data and the business-question queries were written by other members of the group.</p>
+
+  </article>
+</div>
+
+<div class="container pager">
+<a class="prev" href="/projects/uk-covid19-daily-cases/"><small>← Previous project</small><b>UK COVID-19 Daily Cases</b></a><a class="next" href="/projects/"><small>Back to</small><b>All projects</b></a></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <img class="foot-logo" src="/assets/brand/logo-reversed.svg" alt="Evan Promise" width="70" height="44">
+        <p><strong style="color:var(--ivory)">Evan Promise Chukwubueze</strong><br>Brand &amp; Growth · GTM Engineering · Data</p>
+        <p>Brand and growth specialist, GTM engineer and budding data engineer. Lagos and Madrid.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Data Analytics projects</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projects</h2>
+        <ul>
+<li><a href="/projects/spotify-widening-the-spotlight/">Widening the Spotlight</a></li>
+<li><a href="/projects/ohare-flight-cap-review/">Flight Cap Review</a></li>
+<li><a href="/projects/mall-customer-segmentation/">Mall Customer Segmentation</a></li>
+<li><a href="/projects/uk-covid19-daily-cases/">UK COVID-19 Daily Cases</a></li>
+<li><a href="/projects/apromee-restaurant-data-model/">apromée: a Restaurant Chain Data Model</a></li>
+        </ul>
+        <h2 style="margin-top:22px">Connect</h2>
+        <ul>
+          <li><a href="https://evanpromise.com" target="_blank" rel="noopener">evanpromise.com</a></li>
+          <li><a href="https://www.linkedin.com/in/evan-promise-c/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/promevance" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:hello@evanpromise.com">hello@evanpromise.com</a></li>
+          <li><a href="mailto:promevance@gmail.com">promevance@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="legal">
+        <span>© 2026 Evan Promise Chukwubueze. Source on <a href="https://github.com/promevance/promevance.github.io" target="_blank" rel="noopener">GitHub</a>.</span>
+        <span>Spotify is a trademark of Spotify AB. The Spotify and O'Hare projects are independent academic case studies and are not affiliated with or endorsed by Spotify, the FAA or the Chicago Department of Aviation.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
